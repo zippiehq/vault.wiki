@@ -1,7 +1,7 @@
-# Login with Zippie Button
+# Sign in with Zippie
 Want to unshackle your dApp from clunky onboarding solutions? Want to have a consistent experience no matter where your users are coming from?
 
-Follow these instructions to include the 'Login with Zippie' button
+Follow these instructions to include the 'Sign in with Zippie' button
 
 ## 1. Install the Modules
 Install the zippie modules from node repostiory
@@ -31,9 +31,9 @@ import zippieButtonDark from '@zippie/vault-api/static/img/zippie-button-dark-de
 import zippieButtonLight from '@zippie/vault-api/static/img/zippie-button-light-default.png'
 ```
 
-you will need something like `file-loader` to make sure the graphics are packed into your deployment
+you will need something like [file-loader](https://webpack.js.org/loaders/file-loader/) to make sure the graphics are packed into your deployment
 
-## 3. Add the Button
+## 4. Add the Button
 Add a spot for the button in the HTML
 ```html
 <div id='zippie-button' />
@@ -43,14 +43,18 @@ Create the button from Javascript
 ```javascript
 var loginDiv = document.getElementById('zippie-button')
 var loginButton = vault.createButton();
-loginButton.src = zippieButtonDark;
+
+var buttonStyle = document.createElement('img')
+buttonStyle.src = zippieButtonDark;
+loginButton.appendChild(buttonStyle);
+
 loginDiv.appendChild(loginButton);
 ```
 
 When the button is pressed, the user will be asked to onboard if they haven't already and then be returned to your dApp.
 
-## 3. Initialise the Vault for returning customers
-check for the presence of the zippie login cookie, and automatically initialise the zippie vault and start your dApp
+## 5. Initialise the Vault for returning customers
+Check for the presence of the zippie login cookie, and automatically initialise the zippie vault and start your dApp
 
 ```javascript
 if(vault.isUserOnboarded())
@@ -60,3 +64,8 @@ if(vault.isUserOnboarded())
     // Anything else you need to start your dApp here
 }
 ```
+## 6. Read up on how to integrate Zippie into your dApp
+Check out the documentation on github at: 
+ - https://github.com/zippiehq/vault
+ - https://github.com/zippiehq/vault-api
+ - https://github.com/zippiehq/vault-web3-provider
