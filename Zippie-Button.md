@@ -18,7 +18,7 @@ import * as vaultSecp256k1 from '@zippie/vault-api/src/secp256k1.js'
 import * as zippieprovider from '@zippie/vault-web3-provider'
 ```
 
-## 3. Choose your Button Btyle
+## 3. Choose your Button Style
 import the button graphics, you get a choice of light or dark themed buttons
 
 <img src="./zippie-button-light-default.png" alt="zippie-light" width="200"/>
