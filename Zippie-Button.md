@@ -62,9 +62,8 @@ if(vault.isUserOnboarded())
     vault.init()
       .then((result) => {          
           // Initialise Web3 Provider
-          var ethereum = zippieprovider.init(vault, vaultSecp256k1, { network: 'kovan' })
-
           if(window.web3 === undefined) {
+            var ethereum = zippieprovider.init(vault, vaultSecp256k1, { network: 'kovan' })
             window.web3 = new Web3(ethereum)
           }
 
