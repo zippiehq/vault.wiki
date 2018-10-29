@@ -60,8 +60,19 @@ Check for the presence of the zippie login cookie, and automatically initialise 
 if(vault.isUserOnboarded())
 {
     vault.init()
+      .then((result) => {          
+          // Initialise Web3 Provider
+          var ethereum = zippieprovider.init(vault, vaultSecp256k1, { network: 'kovan' })
 
-    // Anything else you need to start your dApp here
+          if(window.web3 === undefined) {
+            window.web3 = new Web3(ethereum)
+          }
+
+          // anything else you need to start your dApp running here
+        },
+        (error) => {
+        }
+     )
 }
 ```
 ## 6. Read up on how to integrate Zippie into your dApp
