@@ -56,7 +56,7 @@ check_info {
 })
 ```
 
-... and then claim the value into your multisig
+... and then claim the value into your zippie wallet account
 ```javascript
     vaultWallet.claimBlankCheck(vault, check_info).then(() => {
         // TODO: check what this sends back
