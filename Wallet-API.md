@@ -28,18 +28,21 @@ vault.init().then(() => {
 
 You can easily check for current token balances and receive account addresse for a specific token
 ```javascript
-vaultWallet.getAccountForToken(vault, 'TOKEN_CONTRACT_ADDRESS').then((account) => {
+vaultWallet.getAccountForToken(vault, 'TOKEN_CONTRACT_ADDRESS')
+.then((account) => {
     console.info('Wallet Account for Token is ' + account)
 })
 
-vaultWallet.getTokenBalance(vault, 'TOKEN_CONTRACT_ADDRESS').then((balance) => {
+vaultWallet.getTokenBalance(vault, 'TOKEN_CONTRACT_ADDRESS')
+.then((balance) => {
     console.info('Current Token Balance is ' + balance)
 })
 ```
 
 You can also decode the information of a Zippie Payment Link
 ```javascript
-vaultWallet.getPaymentLink(vault, 'ENCODED_PAYMENT_LINK_INFO').then((payment_info) => {
+vaultWallet.getPaymentLink(vault, 'ENCODED_PAYMENT_LINK_INFO')
+.then((payment_info) => {
     console.log(payment_info)
 /*
 check_info {
@@ -59,7 +62,8 @@ check_info {
 
 ... and then claim the value into your zippie wallet account
 ```javascript
-    vaultWallet.claimPaymentLink(vault, payment_info).then(() => {
+    vaultWallet.claimPaymentLink(vault, payment_info)
+    .then(() => {
         // TODO: check what this sends back
     })
 ```
