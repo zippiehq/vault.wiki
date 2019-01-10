@@ -1,11 +1,12 @@
 # Zippie Wallet API
 
 The wallet API allows dapp developers to take full advantage of the Zippie Wallet infrastructure to easily 
-leverage crypto tokens in their web app.
+leverage crypto tokens in their web app. Integration with the Zippie Wallet gives users a single point of entry to keep track of all the Crypto Tokens, and allows app developers to focus on what is important about their app.
 
-One of the main features is the sending and receiving of meta-transactions or 'blank checks', this is an incomplete transaction without a specified recipient address, this allows the recipient to specify their own accounts for receipt of the transaction.
+One of the main features is the sending and receiving of meta-transactions or 'Payment Links', this is a signed transaction without a specified recipient address, and this means the recipient can specify their own account for receipt of the transaction.
 
 ## Get Started
+You will need to include the vault-api in your project, follow the getting started guide here for more details
 
 ## Imports 
 ```javascript
@@ -25,10 +26,10 @@ vault.init().then(() => {
 })
 ```
 
-You can easily check for current token balances and receive addresses for a specific token
+You can easily check for current token balances and receive account addresse for a specific token
 ```javascript
-vaultWallet.getAddressForToken(vault, 'TOKEN_CONTRACT_ADDRESS').then((address) => {
-    console.info('Wallet Address for Token is ' + address)
+vaultWallet.getAccountForToken(vault, 'TOKEN_CONTRACT_ADDRESS').then((account) => {
+    console.info('Wallet Account for Token is ' + account)
 })
 
 vaultWallet.getTokenBalance(vault, 'TOKEN_CONTRACT_ADDRESS').then((balance) => {
@@ -36,10 +37,10 @@ vaultWallet.getTokenBalance(vault, 'TOKEN_CONTRACT_ADDRESS').then((balance) => {
 })
 ```
 
-You can also decode the information of a Zippie Meta Transaction
+You can also decode the information of a Zippie Payment Link
 ```javascript
-vaultWallet.fetchBlankCheck(vault, 'ENCODED_BLANK_CHECK_INFO').then((check_info) => {
-    console.log(check_info)
+vaultWallet.getPaymentLink(vault, 'ENCODED_PAYMENT_LINK_INFO').then((payment_info) => {
+    console.log(payment_info)
 /*
 check_info {
     "multisigAccount": { 
@@ -58,7 +59,7 @@ check_info {
 
 ... and then claim the value into your zippie wallet account
 ```javascript
-    vaultWallet.claimBlankCheck(vault, check_info).then(() => {
+    vaultWallet.claimPaymentLink(vault, payment_info).then(() => {
         // TODO: check what this sends back
     })
 ```
