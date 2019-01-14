@@ -1,12 +1,12 @@
 # Zippie Wallet API
 
-The wallet API allows dapp developers to take full advantage of the Zippie Wallet infrastructure to easily 
-leverage crypto tokens in their web app. Integration with the Zippie Wallet gives users a single point of entry to keep track of all the Crypto Tokens, and allows app developers to focus on what is important about their app.
+The wallet API allows DApp developers to take full advantage of the Zippie Wallet infrastructure to easily 
+leverage crypto tokens in their web app. Integration with the Zippie Wallet gives users a single point of entry to keep track of all their Crypto Tokens, and allows app developers to focus on what is important about their app.
 
-One of the main features is the sending and receiving of meta-transactions or 'Payment Links', this is a signed transaction without a specified recipient address, and this means the recipient can specify their own account for receipt of the transaction.
+One of the main features is the sending and receiving of meta-transactions or 'Payment Links', these are signed transactions without a specified recipient address, and this means the recipient can specify their own account for receipt of the transaction. All the required information is encoded into a sharable URL Link which can be sent easily over instant messaging, email, or another ad-hoc communications.
 
 ## Get Started
-You will need to include the vault-api in your project, follow the getting started guide here for more details
+You will need to include the [vault-api](https://github.com/zippiehq/vault-api) in your project, follow the [getting started guide here](https://github.com/zippiehq/vault/wiki) for more details
 
 ## Imports 
 ```javascript
