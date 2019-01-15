@@ -26,7 +26,22 @@ vault.init().then(() => {
 })
 ```
 
-You can easily check for current token balances and receive account addresse for a specific token
+Create a personal multisig account for your DApp to use
+```javascript
+vaultWallet.createAccountForToken(vault, TOKEN_CONTRACT_ADDRESS)
+.then((account) => {
+  console.info('Wallet Account ' + account)
+})
+```
+Create a Payment Link for that Token
+```javascript
+vaultWallet.createPaymentLink(vault, TOKEN_CONTRACT_ADDRESS, 10, 'test message')
+.then((link_hash) => {
+  console.info('Payment Link Hash ' + link_hash)
+})
+```
+
+You can easily check for current token balances and receive account addresses for a specific token
 ```javascript
 vaultWallet.getAccountForToken(vault, 'TOKEN_CONTRACT_ADDRESS')
 .then((account) => {
@@ -64,6 +79,6 @@ check_info {
 ```javascript
     vaultWallet.claimPaymentLink(vault, payment_info)
     .then(() => {
-        // TODO: check what this sends back
+        console.info('payment claimed')
     })
 ```
