@@ -59,7 +59,7 @@ vaultWallet.getTokenBalance(vault, TOKEN_CONTRACT_ADDRESS)
 
 You can also decode the information of a Zippie Payment Link
 ```javascript
-vaultWallet.getPaymentLink(vault, ENCODED_PAYMENT_LINK_INFO)
+vaultWallet.getPaymentInfo(vault, ENCODED_PAYMENT_LINK)
 .then((payment_info) => {
     console.log(payment_info)
 /*
@@ -80,7 +80,7 @@ check_info {
 
 ... and then claim the value into your zippie wallet account
 ```javascript
-    vaultWallet.claimPaymentLink(vault, payment_info)
+    vaultWallet.claimPayment(vault, payment_info)
     .then(() => {
         console.info('payment claimed')
     })
