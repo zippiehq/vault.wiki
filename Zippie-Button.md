@@ -13,7 +13,8 @@ npm install @zippie/vault-web3-provider
 ## 2. Import the Modules
 Import the modules into your DApp
 ```javascript
-import * as vault from '@zippie/vault-api'
+import Vault from '@zippie/vault-api'
+
 import * as vaultSecp256k1 from '@zippie/vault-api/src/secp256k1.js'
 import * as zippieprovider from '@zippie/vault-web3-provider'
 ```
@@ -27,7 +28,6 @@ import the button graphics, you get a choice of light or dark themed buttons
 
 ```javascript
 import zippieButtonDark from '@zippie/vault-api/static/img/zippie-button-dark-default.png'
-
 import zippieButtonLight from '@zippie/vault-api/static/img/zippie-button-light-default.png'
 ```
 
@@ -39,41 +39,54 @@ Add a spot for the button in the HTML
 <div id='zippie-button' />
 ```
 
-Create the button from Javascript
-```javascript
-var loginDiv = document.getElementById('zippie-button')
-var loginButton = vault.createButton();
-
-var buttonStyle = document.createElement('img')
-buttonStyle.src = zippieButtonDark;
-loginButton.appendChild(buttonStyle);
-
-loginDiv.appendChild(loginButton);
-```
-
 When the button is pressed, the user will be asked to onboard if they haven't already and then be returned to your dApp.
 
 ## 5. Initialise the Vault for returning customers
 Check for the presence of the zippie login cookie, and automatically initialise the zippie vault and start your dApp
 
 ```javascript
-if(vault.isUserOnboarded())
-{
-    vault.init()
-      .then((result) => {          
-          // Initialise Web3 Provider
-          if(window.web3 === undefined) {
-            var ethereum = zippieprovider.init(vault, vaultSecp256k1, { network: 'kovan' })
-            window.web3 = new Web3(ethereum)
-          }
+const vault = new Vault({vault_uri: 'https://vault.dev.zippie.org/'})
 
-          // anything else you need to start your dApp running here
-        },
-        (error) => {
-        }
-     )
+if (localStorage.getItem('zippie-vault-cookie')) {
+  vault.setup()
+    .then(isSignedIn => {
+      if (isSignedIn) { onSignedIn() }
+    })
+    .catch(e => { console.error("Failed to initialize vault:", e) })
+}
+
+function onSignedIn () {
+  let ethereum = zippieprovider.init(vault, vaultSecp256k1, { network: 'kovan' })
+  window.web3 = new Web3(ethereum)
+
+  // Hide button
+  zippieBtn.style.display = 'none'
 }
 ```
+
+Handle Zippie signin button clicks. If the user has a Zippie account already registered on the device, it will automatically signin the dapp. Otherwise it will cause a Zippie sign up process and when the user creates a new account, will redirect back to your dapp.
+
+```javascript
+const zippieBtn = document.getElementById('zippie-button')
+
+function doZippieSignin (inhibit_signup) {
+  return ev => {
+    vault.setup()
+      .then(_ => vault.signin({}, inhibit_signup))
+      .then(onSignedIn)
+      .catch(e => { console.error("Failed to signin vault:", e) })
+  }
+}
+
+zippieBtn.addEventListener('click', doZippieSignin())
+```
+
+If you would like to inhibit for some reason the signin button to only do sign ins, and not automatically start a signup process. Then it is possible to do this by changing the above button handler registration to:
+
+```javascript
+zippieBtn.addEventListener('click', doZippieSignin(true))
+```
+
 ## 6. Read up on how to integrate Zippie into your dApp
 Check out the documentation on github at: 
  - https://github.com/zippiehq/vault
